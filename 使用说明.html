@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>互传助手 · 使用说明</title>
+<style>
+  :root{--ink:#1f2937;--sub:#6b7280;--line:#e5e9f0;--blue:#2563eb;--bg:#f4f6fb;--amber:#b45309}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);
+    background:var(--bg);line-height:1.75}
+  .wrap{max-width:760px;margin:0 auto;padding:36px 20px 80px}
+  h1{font-size:26px;margin:0 0 6px}
+  .lead{color:var(--sub);margin:0 0 28px;font-size:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px;
+    box-shadow:0 6px 22px rgba(30,50,90,.06)}
+  h2{font-size:18px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--blue);display:inline-block}
+  h3{font-size:15px;margin:20px 0 8px}
+  p,li{font-size:14px}
+  ol,ul{padding-left:22px}
+  li{margin:6px 0}
+  .step{background:var(--bg);border-radius:10px;padding:12px 16px;margin:10px 0;border-left:3px solid var(--blue)}
+  .step b{color:var(--blue)}
+  code{background:#eef2f7;padding:2px 7px;border-radius:5px;font-size:13px;color:#b91c1c}
+  .warn{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;border-radius:10px;
+    padding:14px 16px;margin:14px 0}
+  .warn b{color:var(--amber)}
+  .key{display:inline-block;background:#1f2937;color:#fff;border-radius:5px;padding:1px 8px;font-size:12px}
+  .ok{color:#16a34a;font-weight:700}
+  .no{color:#dc2626;font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:var(--bg)}
+  .foot{text-align:center;color:var(--sub);font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>⇄ 互传助手 · 使用说明</h1>
+  <p class="lead">电脑起一次服务，手机 / 平板 / 另一台电脑用浏览器打开同一个网址，就能互相传文件。<br>
+     跨品牌、跨系统、不用微信、不装 App、不走外网。</p>
+
+  <div class="card" style="border-left:4px solid #16a34a">
+    <h2 style="border-color:#16a34a">✅ 推荐：双击 EXE（最省事，不用装 Python）</h2>
+    <div class="step"><b>1.</b> 双击 <code>互传助手.exe</code> —— <b>没有黑窗口</b>，电脑浏览器会自动弹出展示页。</div>
+    <div class="step"><b>2.</b> 打开 <code>访问信息.txt</code> 或用页面顶部蓝色条，能看到<b>访问码</b>和手机要输的<b>网址</b>。</div>
+    <div class="step"><b>3.</b> 手机 / 平板扫 <code>扫码访问.png</code>（自动免码），或输网址 + 访问码，即可加入互传。</div>
+    <p style="color:var(--sub);font-size:13px;margin-top:14px">💡 EXE 在后台运行，要退出时：<code>Ctrl+Shift+Esc</code> 打开任务管理器，找到「互传助手」结束任务。</p>
+  </div>
+
+  <div class="card">
+    <h2>一、最快上手（bat 源码方式）</h2>
+    <div class="step"><b>1.</b> 在电脑双击 <code>启动互传助手.bat</code>，黑窗口出现后,<b>电脑浏览器会自动打开展示页面</b>（本机免输访问码，可直接拖文件进去上传）。</div>
+    <div class="step"><b>2.</b> 手机 / 平板连上和电脑<b>同一个 WiFi 或热点</b>，用浏览器扫码（双击“扫码访问.png”给它扫）或直接输入窗口里显示的网址。</div>
+    <div class="step"><b>3.</b> 手机 / 平板输入窗口里显示的 <b>4 位访问码</b>进入；之后三台设备都能上传 / 下载文件、互发文字和链接。</div>
+    <p style="color:var(--sub);font-size:13px;margin-top:14px">💡 那个黑窗口<b>不要关</b>，关了服务就停了。电脑端页面不小心关了，双击 <code>打开电脑端页面.bat</code> 可重新打开。</p>
+  </div>
+
+  <div class="warn" style="background:#eff6ff;border-color:#bfdbfe;border-left-color:#2563eb">
+    <b style="color:var(--blue)">⚠️ 重要：为什么可能"上传失败 / 二维码出不来"？</b><br>
+    因为<b>服务没在运行</b>。这个软件必须先启动（EXE 或 bat），浏览器打开的<b>必须是服务给出的 <code>http://127.0.0.1:8899</code></b> 地址。
+    如果只是双击 <code>index.html</code> 或在 WorkBuddy 的<b>文件预览面板</b>里看，那只是静态界面演示，没有后台，<b>无法上传/下载/显示二维码</b>——页面此时会明确提示你"预览模式"。
+    务必回到文件夹，<b>双击 EXE 或 bat 启动服务</b>，用自动弹出的浏览器窗口操作。
+  </div>
+
+  <div class="card">
+    <h2>电脑端也能传（不只是接收）</h2>
+    <p>软件只起一个服务，<b>电脑、手机、平板用的是同一个网页</b>，功能完全一样——都能发也都能收。之所以感觉电脑只能接收，是因为电脑端页面没打开：</p>
+    <ul>
+      <li>启动 bat 后<b>浏览器会自动弹出展示页</b>；如果没弹出，双击 <code>打开电脑端页面.bat</code>。</li>
+      <li>电脑端<b>免访问码</b>，直接就是登录状态；只有手机 / 平板才需要输那 4 位码。</li>
+      <li>在电脑页面里<b>把文件拖进虚线框</b>或点“选择文件”，就和手机上传一样，另一台设备立马能看到。</li>
+      <li>电脑上传的文件同样存在 <code>文件库</code>，手机 / 平板可直接下载。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>二、你的场景：手机开热点 + 三台设备</h2>
+    <p>这是最常见也最容易踩坑的场景。核心原则：<b>三台设备必须连同一个热点</b>，别一台连家里 WiFi、一台连手机热点。</p>
+
+    <h3>推荐接法</h3>
+    <ul>
+      <li>手机开热点 → 电脑、平板都连这个热点 → 三台设备在同一局域网 → 按第一步操作即可。</li>
+      <li>电脑上运行本软件；手机 / 平板浏览器访问电脑显示的那个 <code>http://192.168.x.x:8899</code> 地址。</li>
+    </ul>
+
+    <div class="warn">
+      <b>⚠️ 最常见的坑：AP 隔离（客户端隔离）</b><br>
+      有些手机热点默认开启「AP 隔离 / 客户端隔离 / 设备间隔离」，会让连上来的设备<b>互相看不见</b>——表现就是网页打不开或转圈。
+      解决办法（在<b>开热点的那台手机</b>上设置）：
+      <table>
+        <tr><th>手机</th><th>操作</th></tr>
+        <tr><td>小米 / Redmi</td><td>设置 → 个人热点 → 高级设置 → 关「设备间隔离」</td></tr>
+        <tr><td>华为 / 荣耀</td><td>设置 → 移动网络 → 个人热点 → 更多设置 → 关「AP 隔离」</td></tr>
+        <tr><td>OPPO / 一加</td><td>设置 → 其他无线连接 → 个人热点 → 高级 → 关「客户端隔离」</td></tr>
+        <tr><td>vivo</td><td>设置 → 其他网络与连接 → 个人热点 → 关「隔离」类选项</td></tr>
+        <tr><td>iPhone</td><td>设置 → 个人热点 → 打开<b>「最大兼容性」</b>开关</td></tr>
+      </table>
+    </div>
+
+    <h3>打不开？按顺序排查</h3>
+    <ol>
+      <li>手机 / 平板浏览器点页面里的 <b>🩺 网络诊断</b>，看哪一项报警。</li>
+      <li>地址必须用 <code>http://</code>，<span class="no">不要用 https://</span>（本地 IP 没有证书）。</li>
+      <li>电脑第一次运行时，Windows 防火墙弹窗要勾 <b>「专用网络」</b> 并点 <b>允许访问</b>；若已误点拒绝，右键 <code>防火墙放行(管理员).bat</code> → 以管理员身份运行一次。</li>
+      <li>确认三台设备连的<b>是同一个热点</b>，热点名称一致。</li>
+      <li>还是不行：用 <b>USB 数据线</b>让电脑连手机并开启「USB 网络共享」，或改用家里 WiFi，一般即可解决。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>三、功能说明</h2>
+    <ul>
+      <li><b>发文件</b>：点选 / 拖拽 / 直接粘贴截图 / 手机分享菜单里选“分享到浏览器”均可上传，支持多文件和进度显示。</li>
+      <li><b>收文件</b>：文件库里点 ⬇ 下载；图片 / 视频 / 音频可点 👁 直接预览；🔗 复制直链发给别人。</li>
+      <li><b>文字 / 链接快传</b>：在“文字快传”框里输入，另一台设备打开页面就能看到并一键复制——替代微信传文本和链接。</li>
+      <li><b>扫码加入</b>：点“扫码加入”显示二维码，其他设备扫一下自动带访问码进入，不用手敲地址。</li>
+      <li><b>自动同步</b>：页面每 5 秒自动刷新文件列表，一台传完另一台就能看到。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>四、隐私与安全</h2>
+    <ul>
+      <li>所有文件只存在电脑的 <code>文件库</code> 文件夹，<span class="ok">不上传任何外网服务器</span>。</li>
+      <li>每次启动随机生成 4 位访问码，别人不知道码就连不上；可在地址后加 <code>?code=xxxx</code> 免密。</li>
+      <li>仅限同一 WiFi / 热点内使用，适合家庭、办公室、车内等可信环境。</li>
+      <li>文件长期保留，不需要时在页面点 🗑 删除，或直接删「文件库」里的文件。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>五、常见问题</h2>
+    <table>
+      <tr><th>现象</th><th>原因 / 解决</th></tr>
+      <tr><td>黑窗口一闪而过（bat 方式）</td><td>Python 环境异常。改用 <code>互传助手.exe</code> 最省事；或确认 <code>C:\Users\Admin\anaconda3\python.exe</code> 存在。</td></tr>
+      <tr><td>提示端口被占用</td><td>软件会自动换端口（8899→8900…），以 <code>访问信息.txt</code> / 页面顶部显示的地址为准。</td></tr>
+      <tr><td>访问码忘了</td><td>看电脑端页面顶部的蓝色条，或打开 <code>访问信息.txt</code>，每次启动都会更新。</td></tr>
+      <tr><td>二维码出不来 / 上传失败</td><td>服务没运行或在预览模式。双击 EXE / bat 重新启动，用自动弹出的浏览器窗口操作。</td></tr>
+      <tr><td>怎么退出 EXE</td><td>任务管理器（Ctrl+Shift+Esc）找到「互传助手」结束任务；bat 方式则关掉黑窗口。</td></tr>
+      <tr><td>手机扫不了码</td><td>直接手输窗口里的网址；或用系统相机 / 微信“扫一扫”扫“扫码访问.png”。</td></tr>
+      <tr><td>传大文件慢</td><td>手机热点走的是局域网直连，速度取决于 WiFi 信号；离热点近一些会更快。</td></tr>
+    </table>
+  </div>
+
+  <div class="foot">互传助手 · 本地自建 · 数据不出本机</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# 传输与使用数据，绝不提交
+文件库/
+访问信息.txt
+运行日志.txt
+local_url.txt
+扫码访问.png
+
+# 编译产物
+互传助手.exe
+
+# 运行缓存
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
